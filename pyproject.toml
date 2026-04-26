@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dot-zero-train"
+version = "0.1.0"
+description = "DotZero training loop (GPU node, GCS-backed)"
+requires-python = ">=3.12"
+dependencies = [
+    "dot-zero-game @ git+https://github.com/MWENSR-Final-Year-Project/dot-zero-game.git",
+    "dot-zero-model @ git+https://github.com/MWENSR-Final-Year-Project/dot-zero-model.git",
+    "tensorflow>=2.16",
+    "numpy==2.4.3",
+    "google-cloud-storage",
+    "google-cloud-bigtable",
+    "tensorboard",
+]
+
+[project.optional-dependencies]
+dev = [
+    "coverage==7.13.5",
+    "isort==8.0.1",
+    "pylint==4.0.5",
+    "pytest==9.0.2",
+    "pytest-cov==7.1.0"
+]
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+filterwarnings = [
+    "ignore:__array__ implementation doesn't accept a copy keyword:DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 70
+
+[tool.pylint.main]
+source-roots = ["src"]
+
+[tool.pylint.messages_control]
+disable = [
+    "broad-exception-caught",
+    "missing-module-docstring",
+    "missing-class-docstring",
+    "missing-function-docstring",
+    "too-few-public-methods",
+    "too-many-locals",
+    "too-many-instance-attributes",
+    "too-many-positional-arguments",
+    "too-many-arguments",
+    "no-member",
+]
+
+[tool.pylint.format]
+max-line-length = 120
