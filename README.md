@@ -19,7 +19,7 @@ Bigtable (game_queue table)
   └─ writes eval request to GCS eval-requests/ prefix
       │
       ▼
-GCS (models/ checkpoints/) + GCS (eval-requests/) + Bigtable (metrics table)
+GCS (models/ checkpoints/) + GCS / local (eval-requests/) + Bigtable (metrics table)
 ```
 
 Each training iteration:
@@ -111,7 +111,7 @@ All configuration is via environment variables.
 | `C_PUCT`                       | no       | `1.5`               | PUCT exploration constant                                            |
 | `DIRICHLET_ALPHA`              | no       | `0.3`               | Dirichlet noise alpha                                                |
 | `DIRICHLET_EPSILON`            | no       | `0.25`              | Dirichlet noise weight                                               |
-| `EVAL_EVERY_N_ITERATIONS`      | no       | `10`                | How often to write an eval request to GCS                            |
+| `EVAL_EVERY_N_ITERATIONS`      | no       | `10`                | How often to write an eval request (GCS in production, local filesystem in LOCAL_DEV) |
 | `MODEL_GATING_ENABLED`         | no       | `true`              | Whether to gate new models before promotion                          |
 | `MODEL_GATING_WIN_THRESHOLD`   | no       | `0.55`              | Min win rate vs best model to accept                                 |
 | `MODEL_GATING_N_GAMES`         | no       | `20`                | Arena games played during gating                                     |
