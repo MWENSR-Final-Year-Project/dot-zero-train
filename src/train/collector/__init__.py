@@ -19,7 +19,7 @@ def get_collector(cfg: TrainerConfig, replay_buffer: ReplayBuffer) -> GameCollec
         return LocalCollector(replay_buffer, cfg.local_dir, cfg.run_id)
 
     board_size = cfg.board_size
-    state_shape = (4, board_size + 1, board_size + 1)
+    state_shape = (board_size + 1, board_size + 1, 4)
     action_size = 2 * board_size * (board_size + 1)
     return BigtableCollector(
         replay_buffer=replay_buffer,
