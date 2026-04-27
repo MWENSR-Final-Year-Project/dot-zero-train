@@ -162,8 +162,7 @@ class Trainer:
                     self.best_model.set_weights(self.model.get_weights())
                     log.info("New model accepted (win_rate=%.2f) — promoting", win_rate)
                 else:
-                    self.model.set_weights(self.best_model.get_weights())
-                    log.info("New model rejected (win_rate=%.2f) — reverting", win_rate)
+                    log.info("New model rejected (win_rate=%.2f) — continuing from current weights", win_rate)
 
             self._log_metrics(iteration, metrics)
 
