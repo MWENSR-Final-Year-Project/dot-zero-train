@@ -91,13 +91,12 @@ class ModelStore:
         if self._local_dev:
             dest = self._local_path(prefix)
             os.makedirs(dest, exist_ok=True)
-            tf.saved_model.save(model, dest)
+            model.save_weights(os.path.join(dest, _WEIGHTS_FILE))
             log.debug("Model published locally → %s", dest)
         else:
             tmp = os.path.join(self._tmpdir, "publish_tmp")
-            if os.path.exists(tmp):
-                shutil.rmtree(tmp)
-            tf.saved_model.save(model, tmp)
+            os.makedirs(tmp, exist_ok=True)
+            model.save_weights(os.path.join(tmp, _WEIGHTS_FILE))
             self._upload_dir(tmp, prefix)
             shutil.rmtree(tmp)
             log.debug("Model published → gs://%s/%s", self._bucket, prefix)
